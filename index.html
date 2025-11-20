@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基因多样性教学 - 兔子的遗传性状</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .rabbit-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .rabbit-svg {
+            margin: 20px 0;
+        }
+
+        .gene-chain {
+            margin: 20px 0;
+        }
+
+        .gene-selector {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .gene-group {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .gene-group h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .gene-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .gene-btn {
+            padding: 12px 20px;
+            border: 2px solid #3498db;
+            background: white;
+            color: #2c3e50;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 60px;
+        }
+
+        .gene-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .gene-btn.selected {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            transform: scale(1.05);
+        }
+
+        .result-section {
+            background: linear-gradient(145deg, #ecf0f1, #bdc3c7);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .result-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .trait-display {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .trait-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .trait-item .dominant {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .trait-item .recessive {
+            color: #95a5a6;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #e67e22;
+            margin-top: 20px;
+        }
+
+        .explanation h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .explanation p {
+            color: #34495e;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .knowledge-points {
+            background: linear-gradient(145deg, #e8f6f3, #d1f2eb);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .knowledge-points h3 {
+            color: #16a085;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .knowledge-points ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .knowledge-points li {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #16a085;
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .knowledge-points li:before {
+            content: "🧬 ";
+            color: #16a085;
+            font-weight: bold;
+        }
+
+        .probability-section {
+            background: linear-gradient(145deg, #f0f3ff, #e6e9ff);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .probability-section h3 {
+            color: #4a5fc1;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .probability-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .probability-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4a5fc1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .probability-item h4 {
+            color: #4a5fc1;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .probability-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .calculation-step {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #4a5fc1;
+            font-family: monospace;
+            line-height: 1.6;
+        }
+
+        .phenotype-dist {
+            background: white;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ddd;
+        }
+
+        .phenotype-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .phenotype-bar {
+            height: 20px;
+            background: linear-gradient(90deg, #4a5fc1, #6c7ce0);
+            border-radius: 10px;
+            margin-left: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .gene-node:hover circle {
+            stroke-width: 3;
+            filter: brightness(1.1);
+        }
+
+        .gene-node.selected circle {
+            stroke: #f39c12;
+            stroke-width: 4;
+            filter: brightness(1.2);
+        }
+
+        .reset-btn {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .trait-display {
+                grid-template-columns: 1fr;
+            }
+
+            .gene-buttons {
+                flex-direction: column;
+            }
+
+            .probability-display {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 基因多样性概念介绍 -->
+        <div class="concept-intro" style="background: linear-gradient(145deg, #e8f4fd, #d1e7dd); padding: 30px; border-radius: 15px; margin-bottom: 30px; color: #2c3e50; text-align: center; border: 1px solid #b8daff;">
+
+            <h1 style="color: #0c5460; margin-bottom: 20px; font-size: 2.5em;">🧬 基因多样性</h1>
+
+            <div class="concept-box" style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h2 style="color: #0c5460; margin-bottom: 20px; font-size: 1.8em;">🌟 什么是基因多样性？</h2>
+
+                <div style="text-align: left; font-size: 1.1em; line-height: 1.8; max-width: 800px; margin: 0 auto; color: #333;">
+                    <p style="margin-bottom: 15px;">
+                        <strong>基因多样性</strong>是指在一个种群或物种中，个体之间基因组成的差异程度。它是生物多样性的重要组成部分，也是物种适应环境变化和进化的基础。
+                    </p>
+
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #17a2b8;">
+                        <strong style="color: #0c5460;">🔬 基因多样性的意义：</strong>
+                        <ul style="margin: 10px 0; padding-left: 25px; color: #333;">
+                            <li><strong>适应性：</strong>提供应对环境变化的遗传基础</li>
+                            <li><strong>进化潜力：</strong>为自然选择提供原材料</li>
+                            <li><strong>物种稳定性：</strong>增强种群抵抗疾病和灾害的能力</li>
+                            <li><strong>生存能力：</strong>提高物种在不同环境中的生存机会</li>
+                        </ul>
+                    </div>
+
+                    <p style="margin-bottom: 15px; color: #0c5460;">
+                        <strong>🧬 在本例中，我们将通过兔子的三对基因来观察：</strong>
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0;">
+                        <div style="background: #e3f2fd; padding: 12px; border-radius: 8px; text-align: center; border: 1px solid #2196f3;">
+                            <strong style="color: #1976d2;">🐰 毛色基因</strong><br>
+                            黑毛(B) vs 白毛(b)
+                        </div>
+                        <div style="background: #e8f5e8; padding: 12px; border-radius: 8px; text-align: center; border: 1px solid #4caf50;">
+                            <strong style="color: #2e7d32;">👂 耳朵基因</strong><br>
+                            直立耳(E) vs 垂耳(e)
+                        </div>
+                        <div style="background: #ffebee; padding: 12px; border-radius: 8px; text-align: center; border: 1px solid #f44336;">
+                            <strong style="color: #c62828;">👀 眼睛基因</strong><br>
+                            红眼(R) vs 蓝眼(r)
+                        </div>
+                    </div>
+
+                    <p style="font-style: italic; margin-top: 20px; background: #f0f8ff; padding: 15px; border-radius: 8px; border-left: 4px solid #2196f3; color: #0c5460;">
+                        💡 <strong>核心概念：</strong>通过基因的自由组合，理论上可以产生 2³ × 2³ × 2³ = 64 种基因型组合，
+                        形成 8 种不同的表现型，这就是基因多样性最直观的体现！
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="header">
+            <h2 style="color: #2c3e50;">🎯 互动体验：兔子的遗传性状</h2>
+            <p>探索毛色、耳朵形状和眼睛颜色的基因组合如何影响兔子的外貌特征</p>
+        </div>
+
+        <div class="main-content">
+            <div class="rabbit-display">
+                <h2>🐰 兔子性状展示</h2>
+                <div class="rabbit-svg">
+                    <svg id="rabbitSvg" width="300" height="350" viewBox="0 0 300 350">
+                        <!-- 兔子身体 -->
+                        <ellipse cx="150" cy="220" rx="60" ry="80" fill="white" stroke="#333" stroke-width="2"/>
+
+                        <!-- 兔子头部 -->
+                        <ellipse cx="150" cy="120" rx="50" ry="45" fill="white" stroke="#333" stroke-width="2"/>
+
+                        <!-- 兔子耳朵 - 将根据基因变化 -->
+                        <g id="ears">
+                            <!-- 左耳 -->
+                            <ellipse id="leftEar" cx="120" cy="70" rx="20" ry="45" fill="white" stroke="#333" stroke-width="2"/>
+                            <!-- 右耳 -->
+                            <ellipse id="rightEar" cx="180" cy="70" rx="20" ry="45" fill="white" stroke="#333" stroke-width="2"/>
+                            <!-- 左耳内部 -->
+                            <ellipse id="leftEarInner" cx="120" cy="70" rx="10" ry="25" fill="#ffb3d9"/>
+                            <!-- 右耳内部 -->
+                            <ellipse id="rightEarInner" cx="180" cy="70" rx="10" ry="25" fill="#ffb3d9"/>
+                        </g>
+
+                        <!-- 兔子眼睛 - 将根据基因变化 -->
+                        <g id="eyes">
+                            <!-- 左眼 -->
+                            <circle id="leftEye" cx="130" cy="110" r="8" fill="#333"/>
+                            <circle cx="132" cy="108" r="2" fill="white"/>
+                            <!-- 右眼 -->
+                            <circle id="rightEye" cx="170" cy="110" r="8" fill="#333"/>
+                            <circle cx="172" cy="108" r="2" fill="white"/>
+                        </g>
+
+                        <!-- 兔子鼻子 -->
+                        <ellipse cx="150" cy="125" rx="8" ry="6" fill="#ff69b4"/>
+
+                        <!-- 兔子嘴巴 -->
+                        <path d="M 150 125 Q 140 135 130 130" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M 150 125 Q 160 135 170 130" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- 兔子尾巴 -->
+                        <circle cx="150" cy="290" r="15" fill="white" stroke="#333" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="gene-chain">
+                    <svg width="400" height="120" viewBox="0 0 400 120">
+                        <!-- 基因链条背景 -->
+                        <rect x="0" y="55" width="400" height="10" fill="#ddd" rx="5"/>
+
+                        <!-- 基因节点 - 可点击 -->
+                        <g id="geneChain">
+                            <!-- 毛色基因位点 -->
+                            <g class="gene-node clickable" data-gene="color" data-allele="B" data-position="1" style="cursor: pointer;">
+                                <circle cx="50" cy="60" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                                <text x="50" y="65" text-anchor="middle" fill="white" font-weight="bold" id="colorGene1">?</text>
+                                <text x="50" y="25" text-anchor="middle" font-size="14" fill="#666">B/b</text>
+                            </g>
+
+                            <g class="gene-node clickable" data-gene="color" data-allele="B" data-position="2" style="cursor: pointer;">
+                                <circle cx="100" cy="60" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                                <text x="100" y="65" text-anchor="middle" fill="white" font-weight="bold" id="colorGene2">?</text>
+                            </g>
+
+                            <!-- 耳朵基因位点 -->
+                            <g class="gene-node clickable" data-gene="ear" data-allele="E" data-position="1" style="cursor: pointer;">
+                                <circle cx="200" cy="60" r="18" fill="#2ecc71" stroke="#27ae60" stroke-width="2"/>
+                                <text x="200" y="65" text-anchor="middle" fill="white" font-weight="bold" id="earGene1">?</text>
+                                <text x="200" y="25" text-anchor="middle" font-size="14" fill="#666">E/e</text>
+                            </g>
+
+                            <g class="gene-node clickable" data-gene="ear" data-allele="E" data-position="2" style="cursor: pointer;">
+                                <circle cx="250" cy="60" r="18" fill="#2ecc71" stroke="#27ae60" stroke-width="2"/>
+                                <text x="250" y="65" text-anchor="middle" fill="white" font-weight="bold" id="earGene2">?</text>
+                            </g>
+
+                            <!-- 眼睛基因位点 -->
+                            <g class="gene-node clickable" data-gene="eye" data-allele="R" data-position="1" style="cursor: pointer;">
+                                <circle cx="300" cy="60" r="18" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                                <text x="300" y="65" text-anchor="middle" fill="white" font-weight="bold" id="eyeGene1">?</text>
+                                <text x="300" y="25" text-anchor="middle" font-size="14" fill="#666">R/r</text>
+                            </g>
+
+                            <g class="gene-node clickable" data-gene="eye" data-allele="R" data-position="2" style="cursor: pointer;">
+                                <circle cx="350" cy="60" r="18" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                                <text x="350" y="65" text-anchor="middle" fill="white" font-weight="bold" id="eyeGene2">?</text>
+                            </g>
+                        </g>
+
+                        <!-- 基因标签 -->
+                        <text x="75" y="105" text-anchor="middle" font-size="12" fill="#666">毛色</text>
+                        <text x="225" y="105" text-anchor="middle" font-size="12" fill="#666">耳朵</text>
+                        <text x="325" y="105" text-anchor="middle" font-size="12" fill="#666">眼睛</text>
+
+
+                    </svg>
+                </div>
+            </div>
+
+            <div class="gene-selector">
+                <h2>🎯 基因选择器</h2>
+
+                <div class="gene-group">
+                    <h3>🐰 毛色基因 (B/b)</h3>
+                    <p><strong>B:</strong> 黑毛（显性） | <strong>b:</strong> 白毛（隐性）</p>
+                    <div class="gene-buttons">
+                        <button class="gene-btn" data-gene="color" data-allele="B" data-position="1">B</button>
+                        <button class="gene-btn" data-gene="color" data-allele="b" data-position="1">b</button>
+                    </div>
+                    <div class="gene-buttons">
+                        <button class="gene-btn" data-gene="color" data-allele="B" data-position="2">B</button>
+                        <button class="gene-btn" data-gene="color" data-allele="b" data-position="2">b</button>
+                    </div>
+                </div>
+
+                <div class="gene-group">
+                    <h3>👂 耳朵基因 (E/e)</h3>
+                    <p><strong>E:</strong> 直立耳（显性） | <strong>e:</strong> 垂耳（隐性）</p>
+                    <div class="gene-buttons">
+                        <button class="gene-btn" data-gene="ear" data-allele="E" data-position="1">E</button>
+                        <button class="gene-btn" data-gene="ear" data-allele="e" data-position="1">e</button>
+                    </div>
+                    <div class="gene-buttons">
+                        <button class="gene-btn" data-gene="ear" data-allele="E" data-position="2">E</button>
+                        <button class="gene-btn" data-gene="ear" data-allele="e" data-position="2">e</button>
+                    </div>
+                </div>
+
+                <div class="gene-group">
+                    <h3>👀 眼睛基因 (R/r)</h3>
+                    <p><strong>R:</strong> 红眼（显性） | <strong>r:</strong> 蓝眼（隐性）</p>
+                    <div class="gene-buttons">
+                        <button class="gene-btn" data-gene="eye" data-allele="R" data-position="1">R</button>
+                        <button class="gene-btn" data-gene="eye" data-allele="r" data-position="1">r</button>
+                    </div>
+                    <div class="gene-buttons">
+                        <button class="gene-btn" data-gene="eye" data-allele="R" data-position="2">R</button>
+                        <button class="gene-btn" data-gene="eye" data-allele="r" data-position="2">r</button>
+                    </div>
+                </div>
+
+                <button class="reset-btn" onclick="resetGenes()">🔄 重置所有基因</button>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <h3>📊 基因型与表现型分析</h3>
+            <div class="trait-display">
+                <div class="trait-item">
+                    <h4>毛色性状</h4>
+                    <div id="colorResult">请选择基因</div>
+                    <div id="colorExplanation" style="font-size: 0.9em; color: #666; margin-top: 10px;"></div>
+                </div>
+                <div class="trait-item">
+                    <h4>耳朵性状</h4>
+                    <div id="earResult">请选择基因</div>
+                    <div id="earExplanation" style="font-size: 0.9em; color: #666; margin-top: 10px;"></div>
+                </div>
+                <div class="trait-item">
+                    <h4>眼睛性状</h4>
+                    <div id="eyeResult">请选择基因</div>
+                    <div id="eyeExplanation" style="font-size: 0.9em; color: #666; margin-top: 10px;"></div>
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h4>🧬 遗传学原理解析</h4>
+                <p id="geneticExplanation">
+                    请选择基因组合来查看遗传学原理解析。每个性状由一对基因控制，显性基因会掩盖隐性基因的表现。
+                </p>
+            </div>
+        </div>
+
+        <div class="probability-section">
+            <h3>🎲 性状概率计算</h3>
+
+            <!-- 题目前提条件 -->
+            <div class="premise-box" style="background: #f0f8ff; padding: 20px; border-radius: 10px; border-left: 5px solid #2196f3; margin-bottom: 25px;">
+                <h4 style="color: #1976d2; margin-bottom: 15px;">📋 题目前提条件</h4>
+                <div style="line-height: 1.8; color: #333;">
+                    <strong>场景设定：</strong>兔子的黑毛(B)对白毛(b)为显性，直立耳(E)对垂耳(e)为显性，红眼(R)对蓝眼(r)为显性。三对基因独立遗传，无连锁关系。<br><br>
+
+                    <strong>概率计算假设：</strong><br>
+                    1. 在随机交配的兔子群体中<br>
+                    2. 每个基因座位的等位基因频率相等 (50%:50%)<br>
+                    3. 基因型比例符合哈迪-温伯格平衡：BB(25%) + Bb(50%) + bb(25%)<br>
+                    4. 三对基因之间无相互作用，独立遗传<br>
+                    5. 完全显性遗传：杂合子表现显性性状
+                </div>
+            </div>
+
+            <div class="probability-display">
+                <div class="probability-item">
+                    <h4>🧮 当前性状出现概率</h4>
+                    <div id="currentPhenotypeProbability">
+                        请先选择完整的基因型来计算概率
+                    </div>
+                </div>
+
+                <div class="probability-item">
+                    <h4>📝 概率计算步骤</h4>
+                    <div id="probabilitySteps">
+                        选择基因型后，这里将显示详细的概率计算步骤
+                    </div>
+                </div>
+
+                <div class="probability-item">
+                    <h4>📊 总体概率分布</h4>
+                    <div id="overallProbability">
+                        完成基因选择后，将显示所有可能表现型的概率分布
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="knowledge-points">
+            <h3>📚 知识要点总结</h3>
+            <ul>
+                <li><strong>显性与隐性:</strong> 当一个生物体同时拥有显性和隐性基因时，只有显性基因的性状会表现出来。</li>
+                <li><strong>基因型:</strong> 指生物体的基因组成，如 BB、Bb、bb 等，决定遗传潜力。</li>
+                <li><strong>表现型:</strong> 指生物体实际表现出来的性状，如黑毛、白毛、直立耳、垂耳等。</li>
+                <li><strong>纯合子:</strong> 两个基因相同的个体，如 BB（纯合显性）或 bb（纯合隐性）。</li>
+                <li><strong>杂合子:</strong> 两个基因不同的个体，如 Bb，通常表现为显性性状。</li>
+                <li><strong>独立遗传:</strong> 不同性状的基因独立分配，互不影响，符合孟德尔自由组合定律。</li>
+                <li><strong>基因多样性:</strong> 通过不同基因的组合，可以产生多种多样的表现型，增加物种的适应性。</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // 基因选择状态
+        let geneSelection = {
+            color: [null, null],
+            ear: [null, null],
+            eye: [null, null]
+        };
+
+        // 初始化事件监听
+        document.addEventListener('DOMContentLoaded', function() {
+            // 按钮选择事件
+            const buttons = document.querySelectorAll('.gene-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', handleGeneSelection);
+            });
+
+            // 基因链条点击事件
+            const geneNodes = document.querySelectorAll('.gene-node');
+            geneNodes.forEach(node => {
+                node.addEventListener('click', handleGeneChainClick);
+            });
+        });
+
+        // 处理基因链条点击
+        function handleGeneChainClick(event) {
+            const node = event.currentTarget;
+            const gene = node.dataset.gene;
+            const position = parseInt(node.dataset.position) - 1;
+
+            // 循环切换基因：B → b → ? (或其他相应基因)
+            const alleles = {
+                color: ['B', 'b', '?'],
+                ear: ['E', 'e', '?'],
+                eye: ['R', 'r', '?']
+            };
+
+            const currentAllele = geneSelection[gene][position] || alleles[gene][2];
+            const currentIndex = alleles[gene].indexOf(currentAllele);
+            const nextIndex = (currentIndex + 1) % alleles[gene].length;
+            const nextAllele = alleles[gene][nextIndex];
+
+            // 如果是'?'，则清空选择
+            if (nextAllele === '?') {
+                geneSelection[gene][position] = null;
+            } else {
+                geneSelection[gene][position] = nextAllele;
+            }
+
+            // 更新显示
+            updateGeneChain();
+            updateRabbitTraits();
+            updateResults();
+            calculateProbabilities();
+        }
+
+        // 处理基因选择
+        function handleGeneSelection(event) {
+            const gene = event.target.dataset.gene;
+            const allele = event.target.dataset.allele;
+            const position = parseInt(event.target.dataset.position) - 1;
+
+            // 更新选择状态
+            geneSelection[gene][position] = allele;
+
+            // 更新按钮样式
+            const geneButtons = document.querySelectorAll(`.gene-btn[data-gene="${gene}"][data-position="${position + 1}"]`);
+            geneButtons.forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+
+            // 更新基因链条显示
+            updateGeneChain();
+
+            // 更新兔子性状
+            updateRabbitTraits();
+
+            // 更新结果显示
+            updateResults();
+
+            // 计算概率
+            calculateProbabilities();
+        }
+
+        // 更新基因链条显示
+        function updateGeneChain() {
+            // 毛色基因
+            document.getElementById('colorGene1').textContent = geneSelection.color[0] || '?';
+            document.getElementById('colorGene2').textContent = geneSelection.color[1] || '?';
+
+            // 耳朵基因
+            document.getElementById('earGene1').textContent = geneSelection.ear[0] || '?';
+            document.getElementById('earGene2').textContent = geneSelection.ear[1] || '?';
+
+            // 眼睛基因
+            document.getElementById('eyeGene1').textContent = geneSelection.eye[0] || '?';
+            document.getElementById('eyeGene2').textContent = geneSelection.eye[1] || '?';
+
+            // 更新节点选中状态
+            updateGeneNodeSelection();
+        }
+
+        // 更新基因节点选中状态
+        function updateGeneNodeSelection() {
+            const nodes = document.querySelectorAll('.gene-node');
+            nodes.forEach(node => {
+                const gene = node.dataset.gene;
+                const position = parseInt(node.dataset.position) - 1;
+
+                if (geneSelection[gene][position]) {
+                    node.classList.add('selected');
+                } else {
+                    node.classList.remove('selected');
+                }
+            });
+        }
+
+        // 更新兔子性状
+        function updateRabbitTraits() {
+            // 毛色更新
+            updateColorTrait();
+
+            // 耳朵更新
+            updateEarTrait();
+
+            // 眼睛更新
+            updateEyeTrait();
+        }
+
+        // 更新毛色性状
+        function updateColorTrait() {
+            if (geneSelection.color[0] && geneSelection.color[1]) {
+                const hasBlackGene = geneSelection.color.includes('B');
+                const rabbitBody = document.querySelectorAll('#rabbitSvg ellipse');
+
+                if (hasBlackGene) {
+                    // 黑毛
+                    rabbitBody.forEach(ellipse => {
+                        if (ellipse.id !== 'leftEyeInner' && ellipse.id !== 'rightEyeInner') {
+                            ellipse.setAttribute('fill', '#333');
+                        }
+                    });
+                } else {
+                    // 白毛
+                    rabbitBody.forEach(ellipse => {
+                        if (ellipse.id !== 'leftEyeInner' && ellipse.id !== 'rightEyeInner') {
+                            ellipse.setAttribute('fill', 'white');
+                        }
+                    });
+                }
+            }
+        }
+
+        // 更新耳朵性状
+        function updateEarTrait() {
+            if (geneSelection.ear[0] && geneSelection.ear[1]) {
+                const hasErectGene = geneSelection.ear.includes('E');
+                const leftEar = document.getElementById('leftEar');
+                const rightEar = document.getElementById('rightEar');
+
+                if (hasErectGene) {
+                    // 直立耳
+                    leftEar.setAttribute('transform', 'rotate(-10 120 70)');
+                    rightEar.setAttribute('transform', 'rotate(10 180 70)');
+                } else {
+                    // 垂耳
+                    leftEar.setAttribute('transform', 'rotate(45 120 70)');
+                    rightEar.setAttribute('transform', 'rotate(-45 180 70)');
+                }
+            }
+        }
+
+        // 更新眼睛性状
+        function updateEyeTrait() {
+            if (geneSelection.eye[0] && geneSelection.eye[1]) {
+                const hasRedGene = geneSelection.eye.includes('R');
+                const leftEye = document.getElementById('leftEye');
+                const rightEye = document.getElementById('rightEye');
+
+                if (hasRedGene) {
+                    // 红眼
+                    leftEye.setAttribute('fill', '#ff0000');
+                    rightEye.setAttribute('fill', '#ff0000');
+                } else {
+                    // 蓝眼
+                    leftEye.setAttribute('fill', '#0066cc');
+                    rightEye.setAttribute('fill', '#0066cc');
+                }
+            }
+        }
+
+        // 更新结果显示
+        function updateResults() {
+            // 毛色结果
+            if (geneSelection.color[0] && geneSelection.color[1]) {
+                const genotype = geneSelection.color.join('');
+                const phenotype = geneSelection.color.includes('B') ? '黑毛' : '白毛';
+                const isHomozygous = geneSelection.color[0] === geneSelection.color[1];
+                const zygosity = isHomozygous ? '纯合子' : '杂合子';
+
+                document.getElementById('colorResult').innerHTML =
+                    `<div class="dominant">表现型: ${phenotype}</div>
+                     <div>基因型: ${genotype}</div>
+                     <div>${zygosity}</div>`;
+
+                document.getElementById('colorExplanation').innerHTML =
+                    geneSelection.color.includes('B') ?
+                    '含有显性基因B，表现为黑毛' :
+                    '两个都是隐性基因b，表现为白毛';
+            }
+
+            // 耳朵结果
+            if (geneSelection.ear[0] && geneSelection.ear[1]) {
+                const genotype = geneSelection.ear.join('');
+                const phenotype = geneSelection.ear.includes('E') ? '直立耳' : '垂耳';
+                const isHomozygous = geneSelection.ear[0] === geneSelection.ear[1];
+                const zygosity = isHomozygous ? '纯合子' : '杂合子';
+
+                document.getElementById('earResult').innerHTML =
+                    `<div class="dominant">表现型: ${phenotype}</div>
+                     <div>基因型: ${genotype}</div>
+                     <div>${zygosity}</div>`;
+
+                document.getElementById('earExplanation').innerHTML =
+                    geneSelection.ear.includes('E') ?
+                    '含有显性基因E，耳朵直立' :
+                    '两个都是隐性基因e，耳朵下垂';
+            }
+
+            // 眼睛结果
+            if (geneSelection.eye[0] && geneSelection.eye[1]) {
+                const genotype = geneSelection.eye.join('');
+                const phenotype = geneSelection.eye.includes('R') ? '红眼' : '蓝眼';
+                const isHomozygous = geneSelection.eye[0] === geneSelection.eye[1];
+                const zygosity = isHomozygous ? '纯合子' : '杂合子';
+
+                document.getElementById('eyeResult').innerHTML =
+                    `<div class="dominant">表现型: ${phenotype}</div>
+                     <div>基因型: ${genotype}</div>
+                     <div>${zygosity}</div>`;
+
+                document.getElementById('eyeExplanation').innerHTML =
+                    geneSelection.eye.includes('R') ?
+                    '含有显性基因R，眼睛为红色' :
+                    '两个都是隐性基因r，眼睛为蓝色';
+            }
+
+            // 更新遗传学解释
+            updateGeneticExplanation();
+        }
+
+        // 更新遗传学解释
+        function updateGeneticExplanation() {
+            const allSelected = geneSelection.color.every(g => g !== null) &&
+                              geneSelection.ear.every(g => g !== null) &&
+                              geneSelection.eye.every(g => g !== null);
+
+            if (allSelected) {
+                const colorGenotype = geneSelection.color.join('');
+                const earGenotype = geneSelection.ear.join('');
+                const eyeGenotype = geneSelection.eye.join('');
+
+                const explanation = `
+                    <strong>完整基因分析：</strong><br>
+                    您选择的兔子基因型为：${colorGenotype}${earGenotype}${eyeGenotype}<br><br>
+
+                    <strong>遗传原理：</strong><br>
+                    • <strong>毛色遗传：</strong>${geneSelection.color.includes('B') ? '含有显性基因B，黑毛性状掩盖白毛性状' : '两个白毛基因纯合，表现为白毛'}<br>
+                    • <strong>耳朵遗传：</strong>${geneSelection.ear.includes('E') ? '含有显性基因E，直立耳性状掩盖垂耳性状' : '两个垂耳基因纯合，表现为垂耳'}<br>
+                    • <strong>眼睛遗传：</strong>${geneSelection.eye.includes('R') ? '含有显性基因R，红眼性状掩盖蓝眼性状' : '两个蓝眼基因纯合，表现为蓝眼'}<br><br>
+
+                    <strong>多样性体现：</strong><br>
+                    这三对基因的独立遗传，理论上可以产生 2³ × 2³ × 2³ = 512 种不同的基因组合，
+                    充分展示了基因多样性的丰富性。每种组合都可能产生不同的表现型，
+                    这就是生物种群中个体差异的根本原因。
+                `;
+
+                document.getElementById('geneticExplanation').innerHTML = explanation;
+            }
+        }
+
+        // 计算性状概率
+        function calculateProbabilities() {
+            const allSelected = geneSelection.color.every(g => g !== null) &&
+                              geneSelection.ear.every(g => g !== null) &&
+                              geneSelection.eye.every(g => g !== null);
+
+            if (!allSelected) {
+                document.getElementById('currentPhenotypeProbability').innerHTML = '请先选择完整的基因型来计算概率';
+                document.getElementById('probabilitySteps').innerHTML = '选择基因型后，这里将显示详细的概率计算步骤';
+                document.getElementById('overallProbability').innerHTML = '完成基因选择后，将显示所有可能表现型的概率分布';
+                return;
+            }
+
+            // 获取当前表现型
+            const currentPhenotype = getCurrentPhenotype();
+
+            // 计算当前表现型的概率
+            const currentProb = calculateCurrentPhenotypeProbability();
+            displayCurrentPhenotypeProbability(currentPhenotype, currentProb);
+
+            // 显示计算步骤
+            displayCalculationSteps();
+
+            // 显示总体概率分布
+            displayOverallProbability();
+        }
+
+        // 获取当前表现型
+        function getCurrentPhenotype() {
+            const color = geneSelection.color.includes('B') ? '黑毛' : '白毛';
+            const ear = geneSelection.ear.includes('E') ? '直立耳' : '垂耳';
+            const eye = geneSelection.eye.includes('R') ? '红眼' : '蓝眼';
+            return `${color}-${ear}-${eye}`;
+        }
+
+        // 计算当前表现型概率
+        function calculateCurrentPhenotypeProbability() {
+            // 表现型概率：显性性状75%，隐性性状25%
+            const colorProb = geneSelection.color.includes('B') ? 0.75 : 0.25;
+            const earProb = geneSelection.ear.includes('E') ? 0.75 : 0.25;
+            const eyeProb = geneSelection.eye.includes('R') ? 0.75 : 0.25;
+
+            return (colorProb * earProb * eyeProb * 100).toFixed(2);
+        }
+
+        // 显示当前表现型概率
+        function displayCurrentPhenotypeProbability(phenotype, probability) {
+            const html = `
+                <div style="text-align: center;">
+                    <div class="phenotype-name" style="font-size: 1.3em; margin-bottom: 10px;">
+                        ${phenotype}
+                    </div>
+                    <div class="probability-value">
+                        ${probability}%
+                    </div>
+                    <div style="color: #666; font-size: 0.9em;">
+                        在随机交配群体中的出现概率
+                    </div>
+                </div>
+            `;
+            document.getElementById('currentPhenotypeProbability').innerHTML = html;
+        }
+
+        // 显示计算步骤
+        function displayCalculationSteps() {
+            const steps = [];
+
+            // 添加前提条件回顾
+            steps.push(`<div class="calculation-step" style="background: #e3f2fd; border-color: #2196f3;">
+                <strong>🔢 基于前提条件的概率计算</strong><br>
+                <em>回顾条件：</em>黑毛(B)对白毛(b)，直立耳(E)对垂耳(e)，红眼(R)对蓝眼(r)<br>
+                <em>遗传规律：</em>三对基因独立遗传，等位基因频率相等(50%:50%)，完全显性遗传
+            </div>`);
+
+            // 毛色概率计算
+            const colorGenotype = geneSelection.color.join('');
+            const colorPhenotype = geneSelection.color.includes('B') ? '黑毛' : '白毛';
+            const colorProb = geneSelection.color.includes('B') ? 0.75 : 0.25;
+
+            steps.push(`<div class="calculation-step">
+                <strong>1. 毛色概率计算 (${colorGenotype} → ${colorPhenotype})</strong><br>
+                基因型概率分布：<br>
+                • BB: 1/4 = 25% → 表现黑毛<br>
+                • Bb: 2/4 = 50% → 表现黑毛<br>
+                • bb: 1/4 = 25% → 表现白毛<br>
+                ${colorPhenotype} 表现型概率 = ${(colorProb * 100).toFixed(1)}%<br>
+                <em>计算：BB(25%) + Bb(50%) = 75% 黑毛，bb(25%) = 25% 白毛</em>
+            </div>`);
+
+            // 耳朵概率计算
+            const earGenotype = geneSelection.ear.join('');
+            const earPhenotype = geneSelection.ear.includes('E') ? '直立耳' : '垂耳';
+            const earProb = geneSelection.ear.includes('E') ? 0.75 : 0.25;
+
+            steps.push(`<div class="calculation-step">
+                <strong>2. 耳朵概率计算 (${earGenotype} → ${earPhenotype})</strong><br>
+                基因型概率分布：<br>
+                • EE: 1/4 = 25% → 表现直立耳<br>
+                • Ee: 2/4 = 50% → 表现直立耳<br>
+                • ee: 1/4 = 25% → 表现垂耳<br>
+                ${earPhenotype} 表现型概率 = ${(earProb * 100).toFixed(1)}%<br>
+                <em>计算：EE(25%) + Ee(50%) = 75% 直立耳，ee(25%) = 25% 垂耳</em>
+            </div>`);
+
+            // 眼睛概率计算
+            const eyeGenotype = geneSelection.eye.join('');
+            const eyePhenotype = geneSelection.eye.includes('R') ? '红眼' : '蓝眼';
+            const eyeProb = geneSelection.eye.includes('R') ? 0.75 : 0.25;
+
+            steps.push(`<div class="calculation-step">
+                <strong>3. 眼睛概率计算 (${eyeGenotype} → ${eyePhenotype})</strong><br>
+                基因型概率分布：<br>
+                • RR: 1/4 = 25% → 表现红眼<br>
+                • Rr: 2/4 = 50% → 表现红眼<br>
+                • rr: 1/4 = 25% → 表现蓝眼<br>
+                ${eyePhenotype} 表现型概率 = ${(eyeProb * 100).toFixed(1)}%<br>
+                <em>计算：RR(25%) + Rr(50%) = 75% 红眼，rr(25%) = 25% 蓝眼</em>
+            </div>`);
+
+            // 总概率计算
+            const totalProb = (colorProb * earProb * eyeProb * 100).toFixed(2);
+            steps.push(`<div class="calculation-step">
+                <strong>4. 总概率计算 (乘法原理)</strong><br>
+                由于三对基因独立遗传，使用乘法原理：<br>
+                P(${colorPhenotype} ∩ ${earPhenotype} ∩ ${eyePhenotype}) = <br>
+                P(${colorPhenotype}) × P(${earPhenotype}) × P(${eyePhenotype}) = <br>
+                ${(colorProb * 100).toFixed(1)}% × ${(earProb * 100).toFixed(1)}% × ${(eyeProb * 100).toFixed(1)}% = <br>
+                <strong>${totalProb}%</strong><br><br>
+                <em>验证：所有8种表现型概率之和 = 100.00% ✅</em>
+            </div>`);
+
+            document.getElementById('probabilitySteps').innerHTML = steps.join('');
+        }
+
+        // 显示总体概率分布
+        function displayOverallProbability() {
+            const phenotypes = [
+                { name: '黑毛-直立耳-红眼', prob: 42.19 },
+                { name: '黑毛-直立耳-蓝眼', prob: 14.06 },
+                { name: '黑毛-垂耳-红眼', prob: 14.06 },
+                { name: '黑毛-垂耳-蓝眼', prob: 4.69 },
+                { name: '白毛-直立耳-红眼', prob: 14.06 },
+                { name: '白毛-直立耳-蓝眼', prob: 4.69 },
+                { name: '白毛-垂耳-红眼', prob: 4.69 },
+                { name: '白毛-垂耳-蓝眼', prob: 1.56 }
+            ];
+
+            let html = '';
+            phenotypes.forEach(phenotype => {
+                const isCurrent = phenotype.name === getCurrentPhenotype();
+                html += `
+                    <div class="phenotype-dist" style="${isCurrent ? 'border: 2px solid #e74c3c; background: #ffe6e6;' : ''}">
+                        <span class="phenotype-name">${phenotype.name}</span>
+                        <div style="display: flex; align-items: center; flex: 1;">
+                            <span style="margin-left: 10px; font-weight: bold; color: ${isCurrent ? '#e74c3c' : '#666'};">${phenotype.prob}%</span>
+                            <div class="phenotype-bar" style="width: ${phenotype.prob * 3}px; background: ${isCurrent ? 'linear-gradient(90deg, #e74c3c, #ff6b6b)' : 'linear-gradient(90deg, #4a5fc1, #6c7ce0)'};"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 验证概率总和
+            const totalProb = phenotypes.reduce((sum, p) => sum + p.prob, 0);
+
+            html += `
+                <div style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em; color: #666;">
+                    <strong>📊 概率计算验证与原理解释：</strong><br>
+                    • 总计8种不同的表现型<br>
+                    • 概率总和 = ${totalProb.toFixed(2)}% ✅<br>
+                    • 符合孟德尔自由组合定律<br>
+                    • 计算基础：随机交配群体，等位基因频率相等(50%:50%)<br>
+                    • 显性性状概率 = 75% (BB+Bb)，隐性性状概率 = 25% (bb)<br><br>
+
+                    <strong>🧬 前提条件回顾：</strong><br>
+                    - 场景：兔子的黑毛(B)对白毛(b)，直立耳(E)对垂耳(e)，红眼(R)对蓝眼(r)<br>
+                    - 规律：三对基因独立遗传，无连锁关系，完全显性遗传
+                </div>
+            `;
+
+            document.getElementById('overallProbability').innerHTML = html;
+        }
+
+        // 重置基因
+        function resetGenes() {
+            geneSelection = {
+                color: [null, null],
+                ear: [null, null],
+                eye: [null, null]
+            };
+
+            // 清除所有选中状态
+            document.querySelectorAll('.gene-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            document.querySelectorAll('.gene-node').forEach(node => {
+                node.classList.remove('selected');
+            });
+
+            // 重置兔子图像
+            const rabbitBody = document.querySelectorAll('#rabbitSvg ellipse');
+            rabbitBody.forEach(ellipse => {
+                if (ellipse.id !== 'leftEyeInner' && ellipse.id !== 'rightEyeInner') {
+                    ellipse.setAttribute('fill', 'white');
+                }
+            });
+
+            const leftEye = document.getElementById('leftEye');
+            const rightEye = document.getElementById('rightEye');
+            leftEye.setAttribute('fill', '#333');
+            rightEye.setAttribute('fill', '#333');
+
+            const leftEar = document.getElementById('leftEar');
+            const rightEar = document.getElementById('rightEar');
+            leftEar.setAttribute('transform', 'rotate(0 120 70)');
+            rightEar.setAttribute('transform', 'rotate(0 180 70)');
+
+            // 更新显示
+            updateGeneChain();
+
+            // 重置结果显示
+            document.getElementById('colorResult').innerHTML = '请选择基因';
+            document.getElementById('colorExplanation').innerHTML = '';
+            document.getElementById('earResult').innerHTML = '请选择基因';
+            document.getElementById('earExplanation').innerHTML = '';
+            document.getElementById('eyeResult').innerHTML = '请选择基因';
+            document.getElementById('eyeExplanation').innerHTML = '';
+            document.getElementById('geneticExplanation').innerHTML =
+                '请选择基因组合来查看遗传学原理解析。每个性状由一对基因控制，显性基因会掩盖隐性基因的表现。';
+
+            // 重置概率显示
+            document.getElementById('currentPhenotypeProbability').innerHTML = '请先选择完整的基因型来计算概率';
+            document.getElementById('probabilitySteps').innerHTML = '选择基因型后，这里将显示详细的概率计算步骤';
+            document.getElementById('overallProbability').innerHTML = '完成基因选择后，将显示所有可能表现型的概率分布';
+        }
+    </script>
+</body>
+</html>
